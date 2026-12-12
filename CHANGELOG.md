@@ -2,32 +2,39 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## v0.4.0 - 2026-12-11
 
-## Fixed
+### Changed
 
-- `Way::is_closed()` no longer returns `true` for a way with zero nodes
+- `Way::is_closed()` now returns `true` for a way with a single node, and runs in constant time
+- `osmx-rs augmented-diff` writes its output as a stream instead of building the whole document in memory first, which greatly reduces peak memory use on diffs with many actions or large relations (#4, thanks @Rub21)
+- `osmx-rs augmented-diff` keeps one history of the input `.osc` file instead of cloning snapshots for each changeset, reducing peak memory use in `--split` mode
 
-## [0.3.0] - 2026-05-12
+### Fixed
 
-## Added
+- `Way::is_closed()` no longer returns `true` for a way with zero nodes (#5, thanks @whispem)
+- `osmx-rs augmented-diff --split` now orders changes by timestamp instead of their position in the `.osc` file. Replication files are sorted by element type and ID, so each changeset's diff could previously include edits from other changesets in the same file.
+
+## v0.3.0 - 2026-05-12
+
+### Added
 
 - `osmx-rs augmented-diff` subcommand to compute an XML Augmented Diff, given an OSMX database and `.osc` change file.
 - support for reading element metadata
 
-## Fixed
+### Fixed
 
 - `osmx-rs expand` subcommand flush() will no longer crash if there's nothing to flush
 - `osmx-rs expand` coordinates are now converted to OSMX internal representation correctly
 - fixed a bug in `builders::WayBuilder` that caused `osmx-rs expand` to discard tags from ways
 
-## [0.2.0] - 2024-08-13
+## v0.2.0 - 2024-08-13
 
 ### Added
 
 - `osmx-rs` CLI command, which includes an `extract` subcommand to turn an `.osm.pbf` file into a `.osmx` database, and a `stat` command which prints statistics about the contents of an `.osmx` database.
 
-## [0.1.0] - 2024-03-06
+## v0.1.0 - 2024-03-06
 
 Initial release.
 
@@ -43,9 +50,3 @@ Does not yet support:
 
 - reading element metadata (e.g. the version number of an element or the changeset and user that most recently modified it)
 - writing data to an .osmx database, or creating a new .osmx database
-
-
-
-[0.3.0]: https://github.com/jake-low/osmx-rs/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/jake-low/osmx-rs/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/jake-low/osmx-rs/releases/tag/v0.1.0
