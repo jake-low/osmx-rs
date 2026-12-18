@@ -56,7 +56,7 @@ pub fn run(args: &CliArgs) -> Result<(), Box<dyn Error>> {
         }
 
         let total_pages = stat.ms_leaf_pages + stat.ms_branch_pages + stat.ms_overflow_pages;
-        let size = stat.ms_psize * total_pages as u32;
+        let size = stat.ms_psize as usize * total_pages;
 
         println!(
             "{:<18} {:>12} {:>12} {:>12} {:>9} {:>9} {:>9}",
